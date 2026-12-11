@@ -24,6 +24,30 @@
           "value": "此猜想要求两个第一类 q-斯特林数三重积的差逐项系数非负。在不定元取一时，它给出普通第一类斯特林数的对应移位不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "Equality is permitted at either link in the index chain and gives identical triple products. The row-one prefix is empty. Cardinality zero always selects the empty subset, and its product is one. Coefficients beyond the support are zero.",
+        "correspondence": {
+          "conclusion": "The triple product with the two shifted upper indices is the minuend. The product containing the shifted final factor is the subtrahend. Each coefficient of the signed integer polynomial difference is required to be nonnegative.",
+          "correspondence": "Reindex the weights from one-based source indices to zero-based finite-set indices. Each of the six Lean calls keeps its original row and column. Taking the coefficient of the entire polynomial difference expresses membership in polynomials with nonnegative integer coefficients.",
+          "definitions": "The definition immediately preceding Conjecture 5.2 fixes each weight as the sum of powers from zero through one less than its source index. Section 3 interprets the resulting elementary symmetric polynomial as a sum over subsets of the prescribed cardinality, with degree zero equal to one.",
+          "hypotheses": "The three source indices are integers with one at most the first-kind column index, that index at most the intermediate row, and the intermediate row at most the largest row. All three are positive, and Lean spells out the same chain.",
+          "reviewer": "site-review-WjuDDjyqUSU8UxfvllQXeJlrr8HZa9nFAoa4HZ7ypXQ",
+          "scope": "The frozen target is Gy’s explicitly displayed first-kind assertion in Conjecture 5.2 for the type A weights. The second-kind display and the later coefficient log-concavity questions have their own conclusions and locations.",
+          "source_statement": "The second display of Conjecture 5.2 in René Gy’s article, on printed page 15, asks whether the indicated unsigned first-kind triple-product difference has nonnegative integer coefficients for all admissible triples."
+        },
+        "dependencies": "Printed page 15 supplies the specialized weights, first-kind identification and ordered difference. Printed pages 5 and 6 supply the elementary symmetric definition and convention. The Lean input uses Mathlib finite sets and integer polynomials.",
+        "domains": "The source index inequalities place all variables in the positive integers. Lean binds them as natural numbers with the identical bounds. The indeterminate belongs to the ring of polynomials over the integers, and each natural degree is a coefficient index.",
+        "evidence": {
+          "audit_sha256": "7e3c112f72ec4b066b021fac43bdb0f624cd0f292da5d0cef2df729370d26073",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5bf97b5916f66c8c0579ce96f70968f148433e664582936dc6eb428110df1c58"
+        },
+        "nonvacuity": "The triple with all indices one satisfies the hypotheses. The triple with row three, intermediate row two, and column one also satisfies them and has a nonconstant difference, so the conclusion includes substantive positive-degree coefficient obligations.",
+        "preparer": "site-publication-aa8e383e5afeb4e1025c5af7910534dd02f4022e",
+        "reviewer": "site-review-WjuDDjyqUSU8UxfvllQXeJlrr8HZa9nFAoa4HZ7ypXQ",
+        "source_sha256": "91bf1d6794e6975d5b003296cabe125e1769809bcae3e0443503ce9d355c2519",
+        "target_digest": "d3f963cf8c158674afe442b64eafe688ae93a24b12082b98030de0d68e2ebf62"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "aa8e383e5afeb4e1025c5af7910534dd02f4022e",
         "sha256": "91bf1d6794e6975d5b003296cabe125e1769809bcae3e0443503ce9d355c2519"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d3f963cf8c158674afe442b64eafe688ae93a24b12082b98030de0d68e2ebf62"
     }
   }
