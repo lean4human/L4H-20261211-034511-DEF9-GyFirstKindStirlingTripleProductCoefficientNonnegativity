@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-034511-DEF9-GyFirstKindStirlingTripleProductCoefficientNonnegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n,p,j$ be integers with $1\\le j\\le p\\le n$. Define\n\n$$\nS_1^{n,p,j}(q)\n= c_q(p+1,j+1)c_q(n+1,p+1)c_q(n,j)\n- c_q(p,j)c_q(n,p)c_q(n+1,j+1).\n$$\n\nShow that $S_1^{n,p,j}(q)\\in\\mathbb{N}[q]$, that is, $[q^d]S_1^{n,p,j}(q)\\ge 0$ for every integer $d\\ge 0$.",
+          "title": "Gy’s Conjecture 5.2 on first-kind q-Stirling triple-product coefficients",
+          "value": "The conjecture asks for coefficientwise nonnegativity of the difference between two products of three first-kind q-Stirling numbers. Evaluating at one recovers the corresponding shifted inequality for ordinary Stirling numbers."
+        },
+        "zh": {
+          "statement": "设 $n,p,j$ 为满足 $1\\le j\\le p\\le n$ 的整数。定义\n\n$$\nS_1^{n,p,j}(q)\n= c_q(p+1,j+1)c_q(n+1,p+1)c_q(n,j)\n- c_q(p,j)c_q(n,p)c_q(n+1,j+1).\n$$\n\n证明 $S_1^{n,p,j}(q)\\in\\mathbb{N}[q]$，即对每个整数 $d\\ge 0$，均有 $[q^d]S_1^{n,p,j}(q)\\ge 0$。",
+          "title": "Gy 的猜想 5.2 中第一类 q-斯特林数三重积差的系数非负性",
+          "value": "此猜想要求两个第一类 q-斯特林数三重积的差逐项系数非负。在不定元取一时，它给出普通第一类斯特林数的对应移位不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "Section 5, printed page 15, the second displayed assertion of Conjecture 5.2 and the first-kind definition immediately above the conjecture.",
+        "path": "README.md",
+        "prior_credit": "René Gy proposed this assertion in his 2026 paper. In the paragraph introducing the specialization, Gy cites Bruce E. Sagan’s work on symmetric functions.",
+        "revision": "aa8e383e5afeb4e1025c5af7910534dd02f4022e",
+        "sha256": "91bf1d6794e6975d5b003296cabe125e1769809bcae3e0443503ce9d355c2519"
+      },
+      "state": "preparing",
+      "target_digest": "d3f963cf8c158674afe442b64eafe688ae93a24b12082b98030de0d68e2ebf62"
+    }
+  }
 }
