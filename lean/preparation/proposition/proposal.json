@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,p,j$ be integers with $1\\le j\\le p\\le n$.",
+      "id": "index-domain",
+      "lean_fragment": "∀ (n p j : ℕ), 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q$ be an indeterminate. Write $c_q(m,k)$ for the unsigned type A q-Stirling number of the first kind, defined by\n\n$$\nx_i=1+q+\\cdots+q^{i-1}\\quad(i\\ge 1),\\qquad\nc_q(m,k)=\\sum_{\\substack{I\\subseteq\\{1,\\ldots,m-1\\}\\\\ |I|=m-k}}\\;\\prod_{i\\in I} x_i\n\\quad(1\\le k\\le m).\n$$\n\nFor $m=1$ the index set is empty. An empty product equals one. The difference is formed in $\\mathbb{Z}[q]$.",
+      "id": "stirling-definition",
+      "lean_fragment": "let c : ℕ → ℕ → Polynomial ℤ := fun m k =>\n    Finset.sum (Finset.powersetCard (m - k) (Finset.range (m - 1))) (fun s =>\n      Finset.prod s (fun i =>\n        Finset.sum (Finset.range (i + 1)) (fun r => (Polynomial.X : Polynomial ℤ) ^ r)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS_1^{n,p,j}(q)\n= c_q(p+1,j+1)c_q(n+1,p+1)c_q(n,j)\n- c_q(p,j)c_q(n,p)c_q(n+1,j+1).\n$$",
+      "id": "ordered-triple-product-difference",
+      "lean_fragment": "c (p + 1) (j + 1) * c (n + 1) (p + 1) * c n j -\n        c p j * c n p * c (n + 1) (j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $S_1^{n,p,j}(q)\\in\\mathbb{N}[q]$, that is, $[q^d]S_1^{n,p,j}(q)\\ge 0$ for every integer $d\\ge 0$.",
+      "id": "all-coefficients-nonnegative",
+      "lean_fragment": "∀ d : ℕ, 0 ≤\n      (c (p + 1) (j + 1) * c (n + 1) (p + 1) * c n j -\n        c p j * c n p * c (n + 1) (j + 1)).coeff d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aa8e383e5afeb4e1025c5af7910534dd02f4022e",
+  "reading": {
+    "en": {
+      "contribution": "The manuscript states the first-kind part of Conjecture 5.2 and defines the required unsigned numbers by elementary symmetric sums. Lean expresses the conjecture as nonnegativity of every coefficient in the difference of two triple products.",
+      "credit": "René Gy proposed the first-kind assertion in his 2026 article On Certain Products of Three Stirling Numbers. The article cites Bruce E. Sagan’s work for the symmetric-function context and the identification of the Stirling polynomial analogue.",
+      "motivation": "René Gy asks whether the ordinary first-kind Stirling triple-product inequality persists coefficient by coefficient after replacing each Stirling number by its type A polynomial analogue.",
+      "statement": "Let $n,p,j$ be integers with $1\\le j\\le p\\le n$. Define\n\n$$\nS_1^{n,p,j}(q)\n= c_q(p+1,j+1)c_q(n+1,p+1)c_q(n,j)\n- c_q(p,j)c_q(n,p)c_q(n+1,j+1).\n$$\n\nShow that $S_1^{n,p,j}(q)\\in\\mathbb{N}[q]$, that is, $[q^d]S_1^{n,p,j}(q)\\ge 0$ for every integer $d\\ge 0$.",
+      "title": "Gy’s Conjecture 5.2 on first-kind q-Stirling triple-product coefficients"
+    },
+    "zh": {
+      "contribution": "原稿陈述猜想 5.2 的第一类部分，用基本对称和定义所需的无符号斯特林数。Lean 将结论写为两个三重积的差在每个次数上的系数均非负。",
+      "credit": "第一类断言由 René Gy 在 2026 年发表的论文 On Certain Products of Three Stirling Numbers 中提出。论文引用 Bruce E. Sagan 的研究说明对称函数背景及斯特林数的多项式表示。",
+      "motivation": "勒内·吉提出，普通第一类斯特林数的三重积不等式能否推广到 A 型多项式版本，并在每个次数上逐个比较系数。",
+      "statement": "设 $n,p,j$ 为满足 $1\\le j\\le p\\le n$ 的整数。定义\n\n$$\nS_1^{n,p,j}(q)\n= c_q(p+1,j+1)c_q(n+1,p+1)c_q(n,j)\n- c_q(p,j)c_q(n,p)c_q(n+1,j+1).\n$$\n\n证明 $S_1^{n,p,j}(q)\\in\\mathbb{N}[q]$，即对每个整数 $d\\ge 0$，均有 $[q^d]S_1^{n,p,j}(q)\\ge 0$。",
+      "title": "Gy 的猜想 5.2 中第一类 q-斯特林数三重积差的系数非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-034511-DEF9-GyFirstKindStirlingTripleProductCoefficientNonnegativity",
+  "review_scope": {
+    "boundary_cases": "Equality is permitted at either link in the index chain and gives identical triple products. The row-one prefix is empty. Cardinality zero always selects the empty subset, and its product is one. Coefficients beyond the support are zero.",
+    "correspondence": {
+      "conclusion": "The triple product with the two shifted upper indices is the minuend. The product containing the shifted final factor is the subtrahend. Each coefficient of the signed integer polynomial difference is required to be nonnegative.",
+      "correspondence": "Reindex the weights from one-based source indices to zero-based finite-set indices. Each of the six Lean calls keeps its original row and column. Taking the coefficient of the entire polynomial difference expresses membership in polynomials with nonnegative integer coefficients.",
+      "definitions": "The definition immediately preceding Conjecture 5.2 fixes each weight as the sum of powers from zero through one less than its source index. Section 3 interprets the resulting elementary symmetric polynomial as a sum over subsets of the prescribed cardinality, with degree zero equal to one.",
+      "hypotheses": "The three source indices are integers with one at most the first-kind column index, that index at most the intermediate row, and the intermediate row at most the largest row. All three are positive, and Lean spells out the same chain.",
+      "reviewer": "site-review-WjuDDjyqUSU8UxfvllQXeJlrr8HZa9nFAoa4HZ7ypXQ",
+      "scope": "The frozen target is Gy’s explicitly displayed first-kind assertion in Conjecture 5.2 for the type A weights. The second-kind display and the later coefficient log-concavity questions have their own conclusions and locations.",
+      "source_statement": "The second display of Conjecture 5.2 in René Gy’s article, on printed page 15, asks whether the indicated unsigned first-kind triple-product difference has nonnegative integer coefficients for all admissible triples."
+    },
+    "dependencies": "Printed page 15 supplies the specialized weights, first-kind identification and ordered difference. Printed pages 5 and 6 supply the elementary symmetric definition and convention. The Lean input uses Mathlib finite sets and integer polynomials.",
+    "domains": "The source index inequalities place all variables in the positive integers. Lean binds them as natural numbers with the identical bounds. The indeterminate belongs to the ring of polynomials over the integers, and each natural degree is a coefficient index.",
+    "nonvacuity": "The triple with all indices one satisfies the hypotheses. The triple with row three, intermediate row two, and column one also satisfies them and has a nonconstant difference, so the conclusion includes substantive positive-degree coefficient obligations.",
+    "preparer": "site-publication-aa8e383e5afeb4e1025c5af7910534dd02f4022e",
+    "reviewer": "site-review-WjuDDjyqUSU8UxfvllQXeJlrr8HZa9nFAoa4HZ7ypXQ",
+    "source_sha256": "91bf1d6794e6975d5b003296cabe125e1769809bcae3e0443503ce9d355c2519",
+    "target_digest": "d3f963cf8c158674afe442b64eafe688ae93a24b12082b98030de0d68e2ebf62"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 5, printed page 15, the second displayed assertion of Conjecture 5.2 and the first-kind definition immediately above the conjecture.",
+    "path": "README.md",
+    "prior_credit": "René Gy proposed this assertion in his 2026 paper. In the paragraph introducing the specialization, Gy cites Bruce E. Sagan’s work on symmetric functions.",
+    "revision": "aa8e383e5afeb4e1025c5af7910534dd02f4022e",
+    "sha256": "91bf1d6794e6975d5b003296cabe125e1769809bcae3e0443503ce9d355c2519"
+  },
+  "source_digest": "91bf1d6794e6975d5b003296cabe125e1769809bcae3e0443503ce9d355c2519",
+  "sources": {
+    "README.md": {
+      "sha256": "91bf1d6794e6975d5b003296cabe125e1769809bcae3e0443503ce9d355c2519"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let c : ℕ → ℕ → Polynomial ℤ := fun m k =>\n    Finset.sum (Finset.powersetCard (m - k) (Finset.range (m - 1))) (fun s =>\n      Finset.prod s (fun i =>\n        Finset.sum (Finset.range (i + 1)) (fun r => (Polynomial.X : Polynomial ℤ) ^ r)))\n  ∀ (n p j : ℕ), 1 ≤ j → j ≤ p → p ≤ n →\n    ∀ d : ℕ, 0 ≤\n      (c (p + 1) (j + 1) * c (n + 1) (p + 1) * c n j -\n        c p j * c n p * c (n + 1) (j + 1)).coeff d\n",
+    "state": "preparing",
+    "target_digest": "d3f963cf8c158674afe442b64eafe688ae93a24b12082b98030de0d68e2ebf62"
+  },
+  "target_id": "proposition"
+}

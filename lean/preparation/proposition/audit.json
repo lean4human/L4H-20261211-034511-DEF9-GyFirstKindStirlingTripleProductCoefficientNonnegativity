@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The premise admits all three indices equal to one and either adjacent equality at larger indices. It permits arbitrary large indices with no finite upper bound.",
+      "clause": "index-domain",
+      "conclusion": "Every triple satisfying the chain must satisfy the stated coefficient condition. The Lean implications attach the coefficient condition to precisely these triples.",
+      "definitions": "The three variables denote the largest base row, intermediate row and column of the Stirling numbers in that order. No reinterpretation of the index positions is needed.",
+      "dependencies": "The first sentence of Conjecture 5.2 on printed page 15 provides the three indices and all inequalities used in the Lean fragment.",
+      "hypotheses": "The exact hypotheses are that the column is at least one, the column does not exceed the intermediate row, and the intermediate row does not exceed the largest base row.",
+      "nonvacuity": "The all-ones triple and the triple with largest row three, intermediate row two and column one are both admissible. Strict row separation is allowed as well as equality.",
+      "quantifiers": "The paper universally ranges over three integers, which the stated lower bound makes positive. Lean ranges over natural numbers and expresses the same order chain as premises.",
+      "scope_and_credit": "These hypotheses are Gy’s joint opening sentence for both displays of Conjecture 5.2. This review instantiates them for the first-kind display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the row and column coincide the selected cardinality is zero, so the sum has the single empty subset. The row-one prefix has length zero and follows the same convention.",
+      "clause": "stirling-definition",
+      "conclusion": "The local function produces exactly the unsigned type A first-kind polynomial required in each factor, with integer coefficients and the same finite sum.",
+      "definitions": "Gy’s elementary symmetric polynomial of degree row minus column equals the sum of the corresponding subset products. Lean reindexes each source weight by one and sums powers from zero through the Lean index.",
+      "dependencies": "Section 3 on printed pages 5 and 6 supplies the subset expansion and unit convention. The paragraph immediately before Conjecture 5.2 identifies the specialized elementary symmetric sum with the unsigned first-kind Stirling polynomial.",
+      "hypotheses": "For all six calls the column lies between one and its row. Therefore the cardinality and prefix length use ordinary nonnegative differences even though Lean subtraction on naturals is total.",
+      "nonvacuity": "For example row two and column one select one singleton from the first weight, which equals one. The elementary symmetric definition also permits higher-degree weights in later rows.",
+      "quantifiers": "Each factor calls the local definition at a row and column satisfying the source bounds, and every weight index belongs to that row’s prescribed finite prefix.",
+      "scope_and_credit": "The weight specialization and its use in the conjecture follow Gy’s paper. Gy credits Sagan’s symmetric-function work in the paragraph identifying the Stirling polynomials.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the intermediate row equals the largest row or the column equals the intermediate row, the two displayed products agree by commutativity and the diagonal first-kind entries are one.",
+      "clause": "ordered-triple-product-difference",
+      "conclusion": "The minuend uses the shifted intermediate row and column, the shifted largest row and intermediate column, and the unshifted largest row and column. The subtrahend uses the two unshifted leading factors and the shifted largest row and final column.",
+      "definitions": "Both the positive and negative terms use the single local unsigned first-kind family. Ring subtraction is performed after multiplying each product’s three factors.",
+      "dependencies": "The second display of Conjecture 5.2 on printed page 15 fixes each row and column pair, both products, and their signed order.",
+      "hypotheses": "Each shifted column remains at most its shifted row, and each unshifted column remains at most its original row, directly from the shared admissibility chain.",
+      "nonvacuity": "Strictly ordered positive indices occur, for example largest row three, intermediate row two and column one. The definition then compares genuinely different products.",
+      "quantifiers": "The two products are formed separately for every allowed triple. The same triple governs each of the six factor calls.",
+      "scope_and_credit": "Gy labels this display with subscript one. The preceding second-kind display uses the other Stirling family and has its own signed difference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is covered, and degrees above the support have zero coefficients. A zero difference at an equality boundary satisfies the same inclusive inequality.",
+      "clause": "all-coefficients-nonnegative",
+      "conclusion": "The integer coefficient at each degree must be at least zero. This is equivalent to membership in the polynomials with nonnegative integer coefficients required in Gy’s display.",
+      "definitions": "The coefficient operation is applied after subtracting the two products in the integer polynomial ring, so the sign comparison is an ordinary comparison of integers.",
+      "dependencies": "The printed membership at the end of the first-kind display is the source conclusion. The earlier coefficientwise order discussion on page 15 supports the sign interpretation.",
+      "hypotheses": "The only index hypotheses are the three source inequalities. The degree can be any natural number, and the weights have already been fixed by their geometric sums.",
+      "nonvacuity": "The coefficient condition is imposed even on strictly ordered triples with a nonconstant difference, and all their positive-degree coefficients fall under the same quantifier.",
+      "quantifiers": "After fixing every admissible index triple, the target imposes a universal quantifier over all natural degrees, exactly the nonnegative exponents of the source polynomial.",
+      "scope_and_credit": "Gy’s displayed claim concerns individual coefficient signs for the fixed type A first-kind family. The later paragraphs pose neighboring-coefficient log-concavity as a separate question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5bf97b5916f66c8c0579ce96f70968f148433e664582936dc6eb428110df1c58",
+  "repository": "lean4human/L4H-20261211-034511-DEF9-GyFirstKindStirlingTripleProductCoefficientNonnegativity",
+  "reviewer_operation": "site-review-WjuDDjyqUSU8UxfvllQXeJlrr8HZa9nFAoa4HZ7ypXQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening sentence, immediately preceding specialization and second display of Gy’s Conjecture 5.2 determine the full first-kind assertion on printed page 15. Printed pages 5 and 6 give the elementary symmetric subset convention used to expand the definition. The checked manuscript and Lean fragments cover the complete index domain, the specialized Stirling numbers, the signed order and all six factors of the difference, and every coefficient required by membership. The adjacent second-kind display has its own formula and does not enter the first-kind assertion.",
+  "source_digest": "91bf1d6794e6975d5b003296cabe125e1769809bcae3e0443503ce9d355c2519",
+  "target_id": "proposition"
+}
